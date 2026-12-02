@@ -39,6 +39,9 @@ import gainPhase from "./assets/gain_phase_spectra.png"
 import summaryPng from "./assets/07_s7.png" 
 import silentVideo from "./assets/video_noaudio.mp4" 
 
+import connTrans from "./assets/fig1bc_transparent.png" 
+import connBlack from "./assets/fig1bc_black.png" 
+
 
 <Header
   title="A dynamical systems theory of reward-modulated learning in linear recurrent networks"
@@ -105,7 +108,11 @@ We study this question in linear recurrent networks trained with a **linearised 
 The student receives a reward only when its decisions agree with the teacher's decisions at every time step within an episode. 
 The very presence of recurrent connections introduces temporal dependences between decisions, thereby changing the probability of success of a learning episode.
 
-[ - put schematic from video - ]
+<Figure>
+  <Picture slot="figure" src={connTrans} alt="Initial connectivity configuations and associated eigenvalues with the resulting mean marginal agreement and plateu escape times" />
+  <Fragment slot="caption">Different initial connectivity configurations and associated spectra with the resulting performance curves..</Fragment>
+</Figure>
+
 
 Here, 
 - we connect the probability of a successful episode to the alignment of the **(impulse) response vectors** of the two networks.
