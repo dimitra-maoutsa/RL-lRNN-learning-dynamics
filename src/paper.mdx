@@ -151,7 +151,9 @@ aligned networks learning with gradient minimising objectives introduced mainly 
  
 ## The same behavioural output at initialisation can lead to different learning trajectories 
 
-The success probability of the 
+The success probability of an episode at the begining of training depends on the alignment between student and teacher response vectors at initialisation. However, the same response
+vectors can result from deferent underlying connectivites. We found that dependent on the connectivity configuration at initilisation the learning dynamics follow different learning 
+trajectores that for the experiment we considered depend on the magnitude of input vectors.
 
 <Picture src={gainPhase} alt="Learning dynamics phase plots for different input-output gains" />
 
