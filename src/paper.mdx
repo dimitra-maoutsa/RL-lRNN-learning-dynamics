@@ -41,7 +41,7 @@ import silentVideo from "./assets/video_noaudio.mp4"
 
 import connTrans from "./assets/fig1bc_transparent.png" 
 
-
+import tilesMma from "./assets/mma_A_tiles_black_transparent.png" 
 import evolutionMma from "./assets/mma_C_signtest_black_transparent.png" 
 
 
@@ -136,7 +136,9 @@ hard-sign binary decisions of each network, we focus at the output pre-activatio
 For the two networks to agree, the pre-activations are sufficient to have the same sign, i.e. to fall within the first or third quadrant in the $\lambda_t - \nu_t$ space.
 Thus to secure a successful episode the joint output trajectory of the teacher-student pair has to remain within this agreement region, and change decision signs in tandem.
 
-
+<Figure>
+  <Picture slot="figure" src={tilesMma} alt="Mean marginal agreement" />
+</Figure>
 
 ## A killed transfer operator
 
