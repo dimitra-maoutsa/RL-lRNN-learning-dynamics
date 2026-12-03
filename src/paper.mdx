@@ -42,7 +42,7 @@ import silentVideo from "./assets/video_noaudio.mp4"
 import connTrans from "./assets/fig1bc_transparent.png" 
 
 
-import evolutionTranfer from "./assets/mma_C_signtest_black_transparent.png" 
+import evolutionMma from "./assets/mma_C_signtest_black_transparent.png" 
 
 
 <Header
@@ -144,6 +144,15 @@ Since success requires the joint teacher-student trajectory to remain within the
 by emplying a Feynman-Kac style operator for discrete time process that kills trajectories that hit the bounderies of the agreement regions at decision time steps.
 This amounts to introducing a so called **killed Transfer operator** whose eigenspectrum reveals and in particular its dominant eigenvalue, reveals the long-time behaviour
 of trajectories described by this killed process. 
+
+
+
+<Figure>
+  <Picture slot="figure" src={evolutionMma} alt="Mean marginal agreement" />
+  <Fragment slot="caption">At every time step $t$ of an episode, the student and teacher output pre-activations
+$(\lambda_t,\nu_t)$ are jointly Gaussian with correlation $\rho_t$. Here each point is a single decision within an episode (green indicates agreement)
+Over learning the mean marginal agreement of teacher-students outputs over time steps improves and the student escapes the learning plateau.</Fragment>
+</Figure>
 
 
 ## Learning updates concentrate in few collective directions
