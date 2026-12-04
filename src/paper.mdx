@@ -196,7 +196,7 @@ Since the inputs are gaussian and the dynamics of both teacher and student are l
 
 $$Z=(\lambda_1,\ldots,\lambda_T,\nu_1,\ldots,\nu_T)^\top \sim \mathcal N(0,\Sigma).$$
 
-The associated covariance matrix has a block-like structure $$ \Sigma=\begin{pmatrix} \Lambda_{tt'}&M_{tt'}\ M_{tt'}^\top&N_{tt'} \end{pmatrix},$$
+The associated covariance matrix has a block-like structure $$ \Sigma=\begin{pmatrix} \Lambda_{tt'}&M_{tt'}\\ M_{tt'}^\top&N_{tt'} \end{pmatrix},$$
 where $\Lambda_{tt'}$ denotes the covariance between the student's output at time $t$ and its output at time $t'$, similarly $N_{tt'}$ for the teacher's outputs, while $M_{tt'}$ captures the student-teacher outputs cross-covariance at times $t$ and $t'$ respectively. 
 
 We can easily determine all these covariance matrices from overalps of the networks' response vectors.
@@ -219,7 +219,7 @@ $$
 M_{tt'} = \sum_{s=1}^{\min(t,t')} \boldsymbol{\varphi}_{t-s} \left(\boldsymbol{\varphi}_{t'-s}^{*}\right)^{\top}
 $$
 
-This covariance determines both the **probability of agreement at individual decision times** and the **probability that agreement persists throughout an entire episode**.
+The covariance $\Sigma$ determines thus both the **probability of agreement at individual decision times** and the **probability that agreement persists throughout an entire episode**.
 Thus although successive inputs are independent, successive outputs depend on overlapping input histories filtered through the recurrent network dynamics.
 
 This formulation allows us to replace the description of individual recurrent-state trajectories by a Gaussian description of the output sequences that are relevant to the reception of a reward.
