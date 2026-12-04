@@ -179,6 +179,20 @@ to see this we firs express the output pre-activations at time $t$ in terms of t
 $$\lambda_t=\sum_{s=1}^{t}\boldsymbol \varphi_{t-s} \mathbf x_s, \qquad \nu_t=\sum_{s=1}^{t} \boldsymbol \varphi^*_{t-s} \mathbf x_s.$$
 
 
+Since the inputs are indepednent across time  the resulting covariance matrices are
+
+
+$$
+\Lambda_{tt'} = \sum_{s=1}^{\min(t,t')} \boldsymbol{\varphi}_{t-s} \boldsymbol{\varphi}_{t'-s}^{\top}
+$$
+
+$$
+N_{tt'} = \sum_{s=1}^{\min(t,t')} \boldsymbol{\varphi}_{t-s}^{*} \left(\boldsymbol{\varphi}_{t'-s}^{*}\right)^{\top}
+$$
+
+$$
+M_{tt'} = \sum_{s=1}^{\min(t,t')} \boldsymbol{\varphi}_{t-s} \left(\boldsymbol{\varphi}_{t'-s}^{*}\right)^{\top}
+$$
 
 
 
