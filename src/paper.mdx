@@ -173,6 +173,15 @@ $$Z=(\lambda_1,\ldots,\lambda_T,\nu_1,\ldots,\nu_T)^\top \sim \mathcal N(0,\Sigm
 The associated covariance matrix has a block-like structure $$ \Sigma=\begin{pmatrix} \Lambda_{tt'}&M_{tt'}\ M_{tt'}^\top&N_{tt'} \end{pmatrix},$$
 where $$ denotes the covariance between the student's output at time $t$ and its output at time $t'$, similarly $N_{tt'}$ for the teacher's outputs, while $M_{tt'}$ captures the student-teacher outputs cross-covariance at times $t$ and $t'$ respectively. 
 
+We can easily determine all these covariance matrices from overalps of the networks' response vectors.
+
+to see this we firs express the output pre-activations at time $t$ in terms of the response vectors and the inputs
+$$\lambda_t=\sum_{s=1}^{t}\boldsymbol \varphi_{t-s} \mathbf x_s, \qquad \nu_t=\sum_{s=1}^{t} \boldsymbol \varphi^*_{t-s} \mathbf x_s.$$
+
+
+
+
+
 We view the in recurrent neural networks in a teacher-student setting in terms of the **persitence probability of a correlated Gaussian process** (that of the joint output pre-activations). Rewarded episodes result from the continual agreement between teacher and student, i.e. from trials where the joint output Gaussian process remains within the
 agreement orthants ((+,+) or (-,-)). 
 
