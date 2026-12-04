@@ -346,9 +346,6 @@ We can express the correction using the zero-lag and lag-one response vectors an
 We introduce the agreement weighted input covariance
 $$\Omega = \Big \langle \mathbf{x} \mathbf{x}^\top, \mathbf{1}{(\boldsymbol{\varphi}_0 \mathbf{x})(\boldsymbol{\varphi}_0^* \mathbf{x})>0} \Big \rangle.$$
 
-Writing $q=|\boldsymbol{\varphi}_0|^2$ and $q^*=|\boldsymbol{\varphi}_0^*|^2$, the leading correction to the persistence probability is
-
-The first term quantifies the agreement-weighted overlap between the student and teacher's lag-one responses. For positive zero-lag alignment $\rho_0$, it must outweigh the contributions from their individual response magnitudes for recurrence to increase persistence. Thus, the sign of the correction depends both on the alignment of the temporal responses and on their relative strengths.
 
 
 
@@ -374,7 +371,7 @@ The persistence calculation determines how frequently the student receives a rew
  about how the student weights might change upon the reception of this reward.
 To determine the learning dynamics of the student, we have to additionally account for how the output network trajectory responds to perturbations of each weight parameter.
 Thereforeore, for a scalar parameter $w$, we define the **output pre-activation derivative** and the **covariance between the pre-activation-derivative and joint teacher-student trajectory**
-$ e_{t,w}=\frac{\partial\lambda_t}{\partial w}, \qquad C_{t,w}=\text{Cov}(e_{t,w},Z\mid\theta).$$
+$$e_{t,w}=\frac{\partial\lambda_t}{\partial w}, \qquad C_{t,w}=\text{Cov}(e_{t,w},Z\mid\theta).$$
 
 Because the network is linear in its Gaussian inputs, $e_{t,w}$ and $Z$ are jointly Gaussian for fixed weights. From gaussian conditioning we obtain
 $$\langle e_{t,w}\mid Z,\theta \rangle=C_{t,w}\Sigma^\dagger Z$$ and thereby the learning
