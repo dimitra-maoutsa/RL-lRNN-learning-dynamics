@@ -244,7 +244,8 @@ A consequence of this is that networks with identical single step accuracy can n
 Since a successful episode requires the joint teacher–student trajectory to remain within the agreement region at every decision time, we can express the success probability using a (discrete-time) **Feynman–Kac-type operator**. Specifically, we introduce a **killed transfer operator** that propagates the joint recurrent-state process while removing trajectories whenever the student and teacher disagree.
 
 For fixed network weights, the joint teacher–student recurrent state forms a Gaussian Markov process. Denoting by $\chi(\boldsymbol{\xi})$ the indicator of student–teacher agreement, the killed operator acts on a function $f$ as
-$$(\mathcal T f)(\boldsymbol{\xi})=\chi(\boldsymbol{\xi})\,\Big\langle f(A\boldsymbol{\xi}+\Gamma\boldsymbol{x})\Big \rangle_{\boldsymbol{x}}.$$
+$$(\mathcal T f)(\boldsymbol{\xi})=$$
+$$\chi(\boldsymbol{\xi})\,\Big\langle f(A\boldsymbol{\xi}+\Gamma\boldsymbol{x})\Big \rangle_{\boldsymbol{x}}.$$
 
 Repeated application of this operator gives the probability that agreement persists throughout an episode of length \(T\):
 
