@@ -154,7 +154,7 @@ $$y_t=\text{sgn}(\lambda_t),$$ where $\lambda_t$ is the **output pre-activation*
 
 The teacher follows the same dynamics but with different weight matrices $W_x^*,W_h^*,c^*$, and generates decisions $y_t^*=\text{sgn}(\nu_t)$.
 
-Both networks receive independent Gaussian observations $\mathbf x_t\sim\mathcal  N(0,I_{N_x})$. The student does not have access the teacher's individual actions, but rather it receives feedback pertaining the correctness of their actions in the form of reward only at the end of the episode.
+Both networks receive the same independent across time Gaussian observations $\mathbf x_t\sim\mathcal  N(0,I_{N_x})$. The student does not have access the teacher's individual actions, but rather it receives feedback pertaining the correctness of their actions in the form of reward only at the end of the episode.
 
 ## How does the student learn?
 
