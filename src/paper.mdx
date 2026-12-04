@@ -180,7 +180,7 @@ Here, we want to understand how this field depends on the recurrent network conn
 The output of the recurrent network depends both on the current input, but also  on how previously received inputs propagated through its recurrent dynamics
 By unrolling the state equation we have 
 
-$$\sum_{k=0}^{t-1}\boldsymbol \varphi_k \mathbf x_{t-k},\qquad\boldsymbol \varphi_k=\mathbf c^\top W_h^kW_x.$$
+$$\lambda_t = \sum_{k=0}^{t-1}\boldsymbol \varphi_k \mathbf x_{t-k},\qquad\boldsymbol \varphi_k=\mathbf c^\top W_h^kW_x.$$
 
 The vectors  $\boldsymbol \varphi_k$ describe how an input received $k$ time steps earlier contributes to the current output and provide a functional description of recurrence. The recurrent matrix determines how information propagates through the recurrent state, but it is the interaction between the input weights, recurrent dynamics, and readout that determines what ultimately influences a decision.
 
