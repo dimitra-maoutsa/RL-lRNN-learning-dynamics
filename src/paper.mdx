@@ -217,6 +217,26 @@ At any given decision time, the probability of student–teacher agreement is de
 $$\rho_t=\frac{M_{tt}}{\sqrt{\Lambda_{tt}N_{tt}}},$$
 and their probability of agreement is $$ p_t=\Pr(y_t=y_t^*) =\frac12+\frac1\pi\arcsin(\rho_t).$$
 
+However knowing this probability of a single correct decision at each time is not sufficient to determine the probability of a full successful episode.
+That probability is
+$$\Pr(\lambda_t\nu_t>0 \text{ for every }t=1,\ldots,T).$$
+Equivalently, if $\mathcal A_T$ denotes the set of output trajectories with matching teacher and student signs at every time,
+$$P_T=\int_{\mathcal A_T}d\gamma_\Sigma(z).$$
+
+
+The agreement region is a union of $2^T$ orthants in the joint output space. At each decision time, an agreeing student–teacher pair lies in either the ((+,+)) or ((-,-)) quadrant, while both networks are allowed to reverse their decisions between time steps in tandem without terminating a successful episode.
+
+Thus we canunderstand $P_T$ as a **Gaussian persistence probability**, the probability that agreement between the teacher and the student survives throughout the episode.
+
+In the fully feedforward limit, both networks depend only on the current observation, and thereby agreement events at different time steps are independent, resulting in episode succes probability given by the product of individual single step success probabilities
+$$P_T=p^T.$$
+
+With recurrent connectivity, this factorisation does not hold, since as we mentioned above outputs (decisions) at individual time steps become correlated due to the recurrent dynamics.
+
+A consequence of this is that networks with identical single step accuracy can nevertheless have very different probabilities of receiving a reward, since temporal dependencies can make successful episodes much more or much less frequent.
+
+--- add th figure from the video with the 3 version of recurrence matched, feedforward and opposed recurrence at identical marginal agreement, comparing episode survival with an independent-decision reference.]
+
 ## A killed transfer operator
 
 Since success requires the joint teacher-student trajectory to remain within the agreement region, we can compute the success probability 
