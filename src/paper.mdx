@@ -175,13 +175,11 @@ where $$ denotes the covariance between the student's output at time $t$ and its
 
 We can easily determine all these covariance matrices from overalps of the networks' response vectors.
 
-to see this we firs express the output pre-activations at time $t$ in terms of the response vectors and the inputs
+To see this we first express the output pre-activations at time $t$ in terms of the response vectors and the inputs
 $$\lambda_t=\sum_{s=1}^{t}\boldsymbol \varphi_{t-s} \mathbf x_s, \qquad \nu_t=\sum_{s=1}^{t} \boldsymbol \varphi^*_{t-s} \mathbf x_s.$$
 
 
 Since the inputs are indepednent across time  the resulting covariance matrices are
-
-
 $$
 \Lambda_{tt'} = \sum_{s=1}^{\min(t,t')} \boldsymbol{\varphi}_{t-s} \boldsymbol{\varphi}_{t'-s}^{\top}
 $$
@@ -194,10 +192,12 @@ $$
 M_{tt'} = \sum_{s=1}^{\min(t,t')} \boldsymbol{\varphi}_{t-s} \left(\boldsymbol{\varphi}_{t'-s}^{*}\right)^{\top}
 $$
 
+This covariance determines both the **probability of agreement at individual decision times** and the **probability that agreement persists throughout an entire episode**.
+Thus although successive inputs are independent, successive outputs depend on overlapping input histories filtered through the recurrent network dynamics.
 
+This formulation allows us to replace the description of individual recurrent-state trajectories by a Gaussian description of the output sequences that are relevant to the reception of a reward.
 
-We view the in recurrent neural networks in a teacher-student setting in terms of the **persitence probability of a correlated Gaussian process** (that of the joint output pre-activations). Rewarded episodes result from the continual agreement between teacher and student, i.e. from trials where the joint output Gaussian process remains within the
-agreement orthants ((+,+) or (-,-)). 
+-- add response vector figures from video and covariance matric illustraition ---
 
 ## Reward requires agreement throughout the episode
 
@@ -209,6 +209,13 @@ Thus to secure a successful episode the joint output trajectory of the teacher-s
 <Figure>
   <Picture slot="figure" src={tilesMma} alt="Mean marginal agreement" />
 </Figure>
+
+## The probability of success is a persistence probability
+
+At any given decision time, the probability of student–teacher agreement is determined by the correlation between their output preactivations at that time. Their Pearson correlation is
+
+$$\rho_t=\frac{M_{tt}}{\sqrt{\Lambda_{tt}N_{tt}}},$$
+and their probability of agreement is $$ p_t=\Pr(y_t=y_t^*) =\frac12+\frac1\pi\arcsin(\rho_t).$$
 
 ## A killed transfer operator
 
