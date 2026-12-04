@@ -237,19 +237,19 @@ A consequence of this is that networks with identical single step accuracy can n
 
 %--- add th figure from the video with the 3 version of recurrence matched, feedforward and opposed recurrence at identical marginal agreement, comparing episode survival with an independent-decision reference.
 
-## A killed transfer operator determines reward availability
 
-### A killed transfer operator determines agreement persistence
+
+## A killed transfer operator determines agreement persistence
 
 Since a successful episode requires the joint teacher–student trajectory to remain within the agreement region at every decision time, we can express the success probability using a (discrete-time) **Feynman–Kac-type operator**. Specifically, we introduce a **killed transfer operator** that propagates the joint recurrent-state process while removing trajectories whenever the student and teacher disagree.
 
 For fixed network weights, the joint teacher–student recurrent state forms a Gaussian Markov process. Denoting by $\chi(\boldsymbol{\xi})$ the indicator of student–teacher agreement, the killed operator acts on a function $f$ as
 
-$$(\mathcal K f)(\boldsymbol{\xi})=\chi(\boldsymbol{\xi})\,\mathbb E_{\boldsymbol{x}}\left[f(A\boldsymbol{\xi}+\Gamma\boldsymbol{x})\right].$$
+$$(\mathcal T f)(\boldsymbol{\xi})=\chi(\boldsymbol{\xi})\,\Big\langle\left[f(A\boldsymbol{\xi}+\Gamma\boldsymbol{x})\Big \rangle_{\boldsymbol{x}}.$$
 
 Repeated application of this operator gives the probability that agreement persists throughout an episode of length \(T\):
 
-$$P_T=\langle \pi_1,\mathcal K^{T-1}\chi\rangle,$$
+$$P_T=\langle \pi_1,\mathcal T^{T-1}\chi\rangle,$$
 
 where $\pi_1$ denotes the distribution of the joint recurrent state after the first observation.
 
