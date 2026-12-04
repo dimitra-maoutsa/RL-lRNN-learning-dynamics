@@ -136,7 +136,7 @@ $$\mathbf h_{t+1}=W_h \mathbf h_t+W_x \mathbf x_t,\qquad \mathbf h_1=0,$$
 and generates a binary decision
 $$y_t=\text{sgn}(\lambda_t), \qquad \lambda_t=\mathbf c^\top \mathbf h_{t+1}.$$
 
-The teacher follows the same dynamics but with different weight matrices $W_x^*,W_h^*,c^*$, and generates decisions $y_t^*=\operatorname{sgn}(\nu_t)$.
+The teacher follows the same dynamics but with different weight matrices $W_x^*,W_h^*,c^*$, and generates decisions $y_t^*=\text{sgn}(\nu_t)$.
 
 Both networks receive independent Gaussian observations $\mathbf x_t\sim\mathcal \mathcal N(0,I_{N_x})$. The student does not have access the teacher's individual actions, but rather it receives feedback pertaining the correctness of their actions in the form of reward only at the end of the episode.
 
