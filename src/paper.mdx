@@ -144,10 +144,10 @@ Both networks receive independent Gaussian observations $\mathbf x_t\sim\mathcal
 
 After receiving a reward the student updates its weights according to a variant of the REINFORCE update rule.
 The hard-sign output with which the student determines its actions is deterministic and nondifferentiable. We therefore study the linearised REINFORCE rule, which replaces differentiation of the sign function by differentiation of the output pre-activation
-$$\frac{\eta G}{T} \sum_{t=1}^{T} y_t\nabla_\theta\lambda_t,\qquad\theta=(W_x,W_h,\mathbf{c}).$$
+$$\Delta\theta=\frac{\eta G}{T}\sum_{t=1}^{T}y_t\nabla_\theta\lambda_t.$$
 
 By averaging this learning update over input episodes at fixed network weights and taking the small-learning-rate limit, we obtain a population learning field,
-$$\frac{\text{d}\theta}{\text{d}\varsigma}=F(\theta).$$
+$$\frac{d\theta}{d\varsigma}=F(\theta), \qquad \varsigma=\mu\eta,$$
 
 Here, we want to understand how this field depends on the recurrent network connectivity, the temporal structure of the task, and on the requirement that the entire episode should be successful for the student to receive a reward.
 
@@ -197,7 +197,7 @@ Thus although successive inputs are independent, successive outputs depend on ov
 
 This formulation allows us to replace the description of individual recurrent-state trajectories by a Gaussian description of the output sequences that are relevant to the reception of a reward.
 
--- add response vector figures from video and covariance matric illustraition ---
+%-- add response vector figures from video and covariance matric illustraition ---
 
 ## Reward requires agreement throughout the episode
 
@@ -224,7 +224,7 @@ Equivalently, if $\mathcal A_T$ denotes the set of output trajectories with matc
 $$P_T=\int_{\mathcal A_T}d\gamma_\Sigma(z).$$
 
 
-The agreement region is a union of $2^T$ orthants in the joint output space. At each decision time, an agreeing student–teacher pair lies in either the ((+,+)) or ((-,-)) quadrant, while both networks are allowed to reverse their decisions between time steps in tandem without terminating a successful episode.
+The agreement region is a union of $2^T$ orthants in the joint output space. At each decision time, an agreeing student–teacher pair lies in either the $((+,+))$ or $((-,-))$ quadrant, while both networks are allowed to reverse their decisions between time steps in tandem without terminating a successful episode.
 
 Thus we canunderstand $P_T$ as a **Gaussian persistence probability**, the probability that agreement between the teacher and the student survives throughout the episode.
 
@@ -235,7 +235,7 @@ With recurrent connectivity, this factorisation does not hold, since as we menti
 
 A consequence of this is that networks with identical single step accuracy can nevertheless have very different probabilities of receiving a reward, since temporal dependencies can make successful episodes much more or much less frequent.
 
---- add th figure from the video with the 3 version of recurrence matched, feedforward and opposed recurrence at identical marginal agreement, comparing episode survival with an independent-decision reference.]
+%--- add th figure from the video with the 3 version of recurrence matched, feedforward and opposed recurrence at identical marginal agreement, comparing episode survival with an independent-decision reference.
 
 ## A killed transfer operator determines reward availability
 
@@ -243,7 +243,7 @@ A consequence of this is that networks with identical single step accuracy can n
 
 Since a successful episode requires the joint teacher–student trajectory to remain within the agreement region at every decision time, we can express the success probability using a (discrete-time) **Feynman–Kac-type operator**. Specifically, we introduce a **killed transfer operator** that propagates the joint recurrent-state process while removing trajectories whenever the student and teacher disagree.
 
-For fixed network weights, the joint teacher–student recurrent state forms a Gaussian Markov process. Denoting by $\chi(\boldsymbol{\xi})$ the indicator of student–teacher agreement, the killed operator acts on a function \(f\) as
+For fixed network weights, the joint teacher–student recurrent state forms a Gaussian Markov process. Denoting by $\chi(\boldsymbol{\xi})$ the indicator of student–teacher agreement, the killed operator acts on a function $f$ as
 
 $$(\mathcal K f)(\boldsymbol{\xi})=\chi(\boldsymbol{\xi})\,\mathbb E_{\boldsymbol{x}}\left[f(A\boldsymbol{\xi}+\Gamma\boldsymbol{x})\right].$$
 
@@ -255,7 +255,7 @@ where $\pi_1$ denotes the distribution of the joint recurrent state after the fi
 
 The eigenspectrum of the killed operator characterises the long-horizon behaviour of surviving trajectories. In particular, under suitable stability and spectral conditions, its **dominant eigenvalue $\mu$** determines the asymptotic decay of the episode-success probability:
 
-$$ P_T=C\mu^{T-1}[1+o(1)], \qquad T\rightarrow\infty. $$
+$$P_T=C\mu^{T-1}[1+o(1)], \qquad T\rightarrow\infty.$$
 
 The persistence factor $\mu$ can be interpreted as the asymptotic probability of maintaining agreement for one additional decision, conditional on agreement throughout the preceding episode. It therefore quantifies how recurrent connectivity controls the rate at which rewards become scarce as episode length increases.
 
@@ -291,7 +291,7 @@ trajectores that for the experiment we considered depend on the magnitude of inp
 
 
 
-### Wide
+### 
 
 
 <Wide>
