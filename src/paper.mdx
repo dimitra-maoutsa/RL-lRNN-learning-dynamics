@@ -156,7 +156,7 @@ The hard-sign output with which the student determines its actions is determinis
 $$\Delta\theta=\frac{\eta G}{T}\sum_{t=1}^{T}y_t\nabla_\theta\lambda_t.$$
 
 By averaging this learning update over input episodes at fixed network weights and taking the small-learning-rate limit, we obtain a population learning field,
-$$\frac{d\theta}{d\varsigma}=F(\theta), \qquad \varsigma=\mu\eta,$$
+$$\frac{d\theta}{d\varsigma}=F(\theta),$$ with  $$\varsigma=\mu\eta,$$
 
 Here, we want to understand how this field depends on the recurrent network connectivity, the temporal structure of the task, and on the requirement that the entire episode should be successful for the student to receive a reward.
 
@@ -186,12 +186,12 @@ Since the inputs are gaussian and the dynamics of both teacher and student are l
 $$Z=(\lambda_1,\ldots,\lambda_T,\nu_1,\ldots,\nu_T)^\top \sim \mathcal N(0,\Sigma).$$
 
 The associated covariance matrix has a block-like structure $$ \Sigma=\begin{pmatrix} \Lambda_{tt'}&M_{tt'}\ M_{tt'}^\top&N_{tt'} \end{pmatrix},$$
-where $$ denotes the covariance between the student's output at time $t$ and its output at time $t'$, similarly $N_{tt'}$ for the teacher's outputs, while $M_{tt'}$ captures the student-teacher outputs cross-covariance at times $t$ and $t'$ respectively. 
+where $\Lambda_{tt'}$ denotes the covariance between the student's output at time $t$ and its output at time $t'$, similarly $N_{tt'}$ for the teacher's outputs, while $M_{tt'}$ captures the student-teacher outputs cross-covariance at times $t$ and $t'$ respectively. 
 
 We can easily determine all these covariance matrices from overalps of the networks' response vectors.
 
 To see this we first express the output pre-activations at time $t$ in terms of the response vectors and the inputs
-$$\lambda_t=\sum_{s=1}^{t}\boldsymbol \varphi_{t-s} \mathbf x_s, \qquad \nu_t=\sum_{s=1}^{t} \boldsymbol \varphi^*_{t-s} \mathbf x_s.$$
+$$\lambda_t=\sum_{s=1}^{t}\boldsymbol \varphi_{t-s} \mathbf x_s, \quad \nu_t=\sum_{s=1}^{t} \boldsymbol \varphi^*_{t-s} \mathbf x_s.$$
 
 
 Since the inputs are indepednent across time  the resulting covariance matrices are
@@ -232,14 +232,21 @@ Thus to secure a successful episode the joint output trajectory of the teacher-s
 
 ## The probability of success is a persistence probability
 
-At any given decision time, the probability of student–teacher agreement is determined by the correlation between their output preactivations at that time. Their Pearson correlation is
+At any given decision time, the probability of student–teacher agreement is determined by the correlation between their output preactivations at that time. Their correlation is
+$$
+\rho_t=\frac{M_{tt}}{\sqrt{\Lambda_{tt}N_{tt}}},
+$$
 
-$$\rho_t=\frac{M_{tt}}{\sqrt{\Lambda_{tt}N_{tt}}},$$
-and their probability of agreement is $$ p_t=\Pr(y_t=y_t^*) =\frac12+\frac1\pi\arcsin(\rho_t).$$
+and their probability of agreement is 
+$$
+p_t=\Pr(y_t=y_t^*) =\frac12+\frac1\pi\arcsin(\rho_t).
+$$
 
 However knowing this probability of a single correct decision at each time is not sufficient to determine the probability of a full successful episode.
 That probability is
-$$\Pr(\lambda_t\nu_t>0 \text{ for every }t=1,\ldots,T).$$
+$$
+\Pr(\lambda_t\nu_t>0 \text{ for every }t=1,\ldots,T).
+$$
 Equivalently, if $\mathcal A_T$ denotes the set of output trajectories with matching teacher and student signs at every time,
 $$P_T=\int_{\mathcal A_T}d\gamma_\Sigma(z).$$
 
@@ -272,12 +279,12 @@ A consequence of this is that networks with identical single step accuracy can n
 Since a successful episode requires the joint teacher–student trajectory to remain within the agreement region at every decision time, we can express the success probability using a (discrete-time) **Feynman–Kac-type operator**. Specifically, we introduce a **killed transfer operator** that propagates the joint recurrent-state process while removing trajectories whenever the student and teacher disagree.
 
 For fixed network weights, the joint teacher–student recurrent state forms a Gaussian Markov process. Denoting by $\chi(\boldsymbol{\xi})$ the indicator of student–teacher agreement, the killed operator acts on a function $f$ as
-$$(\mathcal{T} f)(\boldsymbol{\xi})=$$
+$$(\mathcal{L} f)(\boldsymbol{\xi})=$$
 $$\chi(\boldsymbol{\xi})\,\Big\langle f(A\boldsymbol{\xi}+\Gamma\boldsymbol{x})\Big \rangle_{\boldsymbol{x}}.$$
 
 Repeated application of this operator gives the probability that agreement persists throughout an episode of length \(T\):
 
-$$P_T=\langle \pi_1,\mathcal T^{T-1}\chi\rangle,$$
+$$P_T=\langle \pi_1,\mathcal{L}^{T-1}\chi\rangle,$$
 
 where $\pi_1$ denotes the distribution of the joint recurrent state after the first observation.
 
@@ -320,7 +327,7 @@ This transfer operator describes persistence probability for general recurrent m
 
 We express the teacher and student recurrent matrices in terms of a weak recurrent term
 
-$$W_h=\epsilon\overline W_h, \qquad W_h^=\epsilon\overline W_h^, \qquad |\epsilon|\ll1,$$
+$$W_h=\epsilon\overline W_h$$, and $$W_h^*=\epsilon\overline W_h^*,$$ with $$|\epsilon|\ll1,$$
 
 while keeping the input weights and readouts fixed.
 
