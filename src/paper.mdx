@@ -153,7 +153,9 @@ $$\frac{\eta G}{T} \sum_{t=1}^{T} y_t\nabla_\theta\lambda_t,
 By averaging this learning update over input episodes at fixed network weights and taking the small-learning-rate limit, we obtain a population learning field,
 $$\frac{d\theta}{d\varsigma}=F(\theta).$$
 
+Here, we want to understand how this field depends on the recurrent network connectivity, the temporal structure of the task, and on the requirement that the entire episode should be successful for the student to receive a reward.
 
+---- add the figure of the student  teacher from video ---
 
 We view the in recurrent neural networks in a teacher-student setting in terms of the **persitence probability of a correlated Gaussian process** (that of the joint output pre-activations). Rewarded episodes result from the continual agreement between teacher and student, i.e. from trials where the joint output Gaussian process remains within the
 agreement orthants ((+,+) or (-,-)). 
