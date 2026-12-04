@@ -146,8 +146,10 @@ We consider a teacher–student setting in which two recurrent networks receive 
 
 
 The student follows linear state evolution equations 
-$$\mathbf h_{t+1}=W_h \mathbf h_t+W_x \mathbf x_t,$$ with $$\mathbf h_1=0,$$
+
+$\mathbf h_{t+1}=W_h \mathbf h_t+W_x \mathbf x_t,$ with $\mathbf h_1=0,$
 and generates a binary decision
+
 $$y_t=\text{sgn}(\lambda_t),$$ where $\lambda_t$ is the **output pre-activation** \lambda_t=\mathbf c^\top \mathbf h_{t+1}.$$
 
 The teacher follows the same dynamics but with different weight matrices $W_x^*,W_h^*,c^*$, and generates decisions $y_t^*=\text{sgn}(\nu_t)$.
@@ -158,10 +160,11 @@ Both networks receive independent Gaussian observations $\mathbf x_t\sim\mathcal
 
 After receiving a reward the student updates its weights according to a variant of the REINFORCE update rule.
 The hard-sign output with which the student determines its actions is deterministic and nondifferentiable. We therefore study the linearised REINFORCE rule, which replaces differentiation of the sign function by differentiation of the output pre-activation
+
 $$\Delta\theta=\frac{\eta G}{T}\sum_{t=1}^{T}y_t\nabla_\theta\lambda_t.$$
 
 By averaging this learning update over input episodes at fixed network weights and taking the small-learning-rate limit, we obtain a population learning field,
-$$\frac{d\theta}{d\varsigma}=F(\theta),$$ with  $$\varsigma=\mu\eta,$$
+$\frac{d\theta}{d\varsigma}=F(\theta),$ with  $\varsigma=\mu\eta,$
 
 Here, we want to understand how this field depends on the recurrent network connectivity, the temporal structure of the task, and on the requirement that the entire episode should be successful for the student to receive a reward.
 
@@ -188,6 +191,7 @@ Thus as we will see bellow, network with different underlying connectivity confi
 ## Temporal trajectory statistics admit a Gaussian description
 
 Since the inputs are gaussian and the dynamics of both teacher and student are linear, their output pre-activations (the values computed before the action of the $\text{sgn}$ operation) for a joint Gaussian vector
+
 $$Z=(\lambda_1,\ldots,\lambda_T,\nu_1,\ldots,\nu_T)^\top \sim \mathcal N(0,\Sigma).$$
 
 The associated covariance matrix has a block-like structure $$ \Sigma=\begin{pmatrix} \Lambda_{tt'}&M_{tt'}\ M_{tt'}^\top&N_{tt'} \end{pmatrix},$$
@@ -196,6 +200,7 @@ where $\Lambda_{tt'}$ denotes the covariance between the student's output at tim
 We can easily determine all these covariance matrices from overalps of the networks' response vectors.
 
 To see this we first express the output pre-activations at time $t$ in terms of the response vectors and the inputs
+
 $$\lambda_t=\sum_{s=1}^{t}\boldsymbol \varphi_{t-s} \mathbf x_s, \quad \nu_t=\sum_{s=1}^{t} \boldsymbol \varphi^*_{t-s} \mathbf x_s.$$
 
 
@@ -238,22 +243,29 @@ Thus to secure a successful episode the joint output trajectory of the teacher-s
 ## The probability of success is a persistence probability
 
 At any given decision time, the probability of student–teacher agreement is determined by the correlation between their output preactivations at that time. Their correlation is
+
 $$
 \rho_t=\frac{M_{tt}}{\sqrt{\Lambda_{tt}N_{tt}}},
 $$
 
 and their probability of agreement is 
+
 $$
 p_t=\Pr(y_t=y_t^*) =\frac12+\frac1\pi\arcsin(\rho_t).
 $$
 
 However knowing this probability of a single correct decision at each time is not sufficient to determine the probability of a full successful episode.
 That probability is
+
 $$
 \Pr(\lambda_t\nu_t>0 \text{ for every }t=1,\ldots,T).
 $$
+
 Equivalently, if $\mathcal A_T$ denotes the set of output trajectories with matching teacher and student signs at every time,
-$$P_T=\int_{\mathcal A_T}d\gamma_\Sigma(z).$$
+
+$$
+P_T=\int_{\mathcal A_T}d\gamma_\Sigma(z).
+$$
 
 
 The agreement region is a union of $2^T$ orthants in the joint output space. At each decision time, an agreeing student–teacher pair lies in either the $((+,+))$ or $((-,-))$ quadrant, while both networks are allowed to reverse their decisions between time steps in tandem without terminating a successful episode.
@@ -313,11 +325,14 @@ Over learning the mean marginal agreement of teacher-students outputs over time 
 ## The persistence eigenvalue of the killed operator
 
 Under stable recurrent dynamics and suitable spectral and mixing conditions for the killed process, an isolated dominant eigenvalue $\mu$ determines the asymptotic decay of survival probability in the long time limit
+
 $$P_T=C\mu^{T-1}[1+o(1)], \qquad T\rightarrow\infty.$$
 
 
 This eigenvalue has a direct probabilistic interpretation,
+
 $$\lim_{T\to\infty}\frac{P_{T+1}}{P_T}.$$
+
 It gives the long-horizon probability of maintaining agreement for one additional step, conditioned on survival through the preceding steps.
 
 For finite episodes, $P_{T+1}/P_T$ is a conditional continuation probability and does not always has value equal to  $\mu$ but converges to it in the long time limit. In the considered examples in the manuscript it converges after a couple of time steps very close to that value.
@@ -332,7 +347,7 @@ This transfer operator describes persistence probability for general recurrent m
 
 We express the teacher and student recurrent matrices in terms of a weak recurrent term
 
-$$W_h=\epsilon\overline W_h$$, and $$W_h^*=\epsilon\overline W_h^*,$$ with $$|\epsilon|\ll1,$$
+$W_h=\epsilon\overline W_h$, and $W_h^*=\epsilon\overline W_h^*,$ with $|\epsilon|\ll1,$
 
 while keeping the input weights and readouts fixed.
 
@@ -342,11 +357,13 @@ $p=\frac12+\arcsin(\rho_0)/\pi$.
 We obtain the finite-horizon expansion
 
 $$p^T+(T-1)p^{T-2}\mathcal J +O_T(\epsilon^4),$$
+
 where $\mathcal J=O(\epsilon^2)$.
 
 The correction contains two contributions,
 
 $$\mathcal J=p, \quad \delta p+\mathcal J_{\mathrm{temp}}.$$
+
 The first accounts for changes in agreement probability at an individual time step, while the second accounts for temporal dependence between agreement events.
 Their combined effect can be either positive or negative.
 
@@ -361,9 +378,10 @@ $$\Omega = \Big \langle \mathbf{x} \mathbf{x}^\top, \mathbf{1}{(\boldsymbol{\var
 
 
 In the special case of a homogeneous diagonal matrices
-$$W_h=bI,\qquad W_h^*=b^*I, \qquad \rho_0=0,$$
+$W_h=bI$, $W_h^*=b^*I,$ and $\rho_0=0,$
 
 the correction simplifies to
+
 $$\mathcal J=\frac{bb^*}{\pi^2}.$$
 
 Same-sign recurrent coefficients then increase persistence to leading order, whereas opposite-sign coefficients decrease it.
@@ -382,23 +400,33 @@ The persistence calculation determines how frequently the student receives a rew
  about how the student weights might change upon the reception of this reward.
 To determine the learning dynamics of the student, we have to additionally account for how the output network trajectory responds to perturbations of each weight parameter.
 Thereforeore, for a scalar parameter $w$, we define the **output pre-activation derivative** and the **covariance between the pre-activation-derivative and joint teacher-student trajectory**
+
 $$e_{t,w}=\frac{\partial\lambda_t}{\partial w}, \qquad C_{t,w}=\text{Cov}(e_{t,w},Z\mid\theta).$$
 
 Because the network is linear in its Gaussian inputs, $e_{t,w}$ and $Z$ are jointly Gaussian for fixed weights. From gaussian conditioning we obtain
-$$\langle e_{t,w}\mid Z,\theta \rangle=C_{t,w}\Sigma^\dagger Z$$ and thereby the learning
+
+$$\langle e_{t,w}\mid Z,\theta \rangle=C_{t,w}\Sigma^\dagger Z$$ 
+
+and thereby the learning
 field becomes
+
 $$ F_w=\frac1T\sum_{t=1}^T\left[ (r_1+r_2)C_{t,w}\Sigma^\dagger\mathbf v_t(\Sigma)-r_2\sqrt{\frac2\pi}\frac{(C_{t,w})_t}{\sqrt{\Lambda_{tt}}} \right].$$
+
 where $\Sigma^\dagger$ denotes the Moore–Penrose pseudoinverse of the trajectory covariance matrix. 
 
 
 We further introduce the unnormalised, action-weighted first moment over successful trajectories,
 
 $$\boldsymbol{v}_t(\Sigma)= \int_{\mathcal A_T}\boldsymbol{z}\,\operatorname{sgn}(z_t)\,\mathrm{d}\gamma_\Sigma(\boldsymbol{z}),$$
+
 where
+
 $$\mathcal A_T=\left\{\boldsymbol{z}\in\mathbb R^{2T}:z_t z_{T+t}>0,\quad t=1,\ldots,T\right\},$$
+
 is the region of teacher-student agreement, and $\gamma_\Sigma$ denotes the centred Gaussian measure with covariance $\Sigma$. The factor $\text{sgn}(z_t)$ accounts for the student's action in the learning rule.
 
 Using Gaussian conditioning, the expected contribution of a successful episode to the update of parameter $w$ can be expressed as
+
 $$\Big \langle \mathcal I_T y_t e_{t,w}\Big | \theta \Big \rangle = C_{t,w}\Sigma^\dagger\boldsymbol{v}_t(\Sigma).$$
 
 Combining these quantities allows us to evaluate the expected reward-modulated update without explicitly integrating over the weight derivatives. For a pure success reward ($r_2=0$), the population learning field for parameter $w$ becomes then
