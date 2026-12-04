@@ -144,9 +144,7 @@ Both networks receive independent Gaussian observations $\mathbf x_t\sim\mathcal
 
 After receiving a reward the student updates its weights according to a variant of the REINFORCE update rule.
 The hard-sign output with which the student determines its actions is deterministic and nondifferentiable. We therefore study the linearised REINFORCE rule, which replaces differentiation of the sign function by differentiation of the output pre-activation
-$$\frac{\eta G}{T} \sum_{t=1}^{T} y_t\nabla_\theta\lambda_t,
-\qquad
-\theta=(W_x,W_h,\mathbf c).$$
+$$\frac{\eta G}{T} \sum_{t=1}^{T} y_t\nabla_\theta\lambda_t,\qquad\theta=(W_x,W_h,\mathbf c).$$
 
 By averaging this learning update over input episodes at fixed network weights and taking the small-learning-rate limit, we obtain a population learning field,
 $$\frac{\text{d}\theta}{\text{d}\varsigma}=F(\theta).$$
@@ -161,9 +159,7 @@ Here, we want to understand how this field depends on the recurrent network conn
 The output of the recurrent network depends both on the current input, but also  on how previously received inputs propagated through its recurrent dynamics
 By unrolling the state equation we have 
 
-$$\sum_{k=0}^{t-1}\boldsymbol varphi_k \mathbf x_{t-k},
-\qquad
-\boldsymbol \varphi_k=\mathbfc^\top W_h^kW_x.$$
+$$\sum_{k=0}^{t-1}\boldsymbol varphi_k \mathbf x_{t-k},\qquad\boldsymbol \varphi_k=\mathbfc^\top W_h^kW_x.$$
 
 The vectors  $\boldsymbol \varphi_k$ describe how an input received $k$ time steps earlier contributes to the current output and provide a functional description of recurrence. The recurrent matrix determines how information propagates through the recurrent state, but it is the interaction between the input weights, recurrent dynamics, and readout that determines what ultimately influences a decision.
 
