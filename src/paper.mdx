@@ -128,6 +128,21 @@ decrease reward availability.
 
 ## Teacher-student reward-driven learning
 
+We consider a teacher–student setting in which two recurrent networks receive the same sequence of inputs. The teacher specifies the desired input–output transformation, while the student must learn it using only an episode-level reward.
+
+
+The student follows linear state evolution equations 
+$$\mathbf h_{t+1}=W_h \mathbf h_t+W_x \mathbf x_t,\qquad \mathbf h_1=0,$$
+and generates a binary decision
+$$y_t=\operatorname{sgn}(\lambda_t),
+\qquad \lambda_t=\mathbf c^\top \mathbf h_{t+1}.$$
+
+The teacher follows the same dynamics but with different weight matrices $W_x^*,W_h^*,c^*$, and generates decisions $y_t^*=\operatorname{sgn}(\nu_t)$.
+
+Both networks receive independent Gaussian observations $\mathbf x_t\sim\mathcal \mathcal N(0,I_{N_x})$. The student does not have access the teacher's individual actions, but rather it receives feedback pertaining the correctness of their actions in the form of reward only at the end of the episode.
+
+
+
 We view the in recurrent neural networks in a teacher-student setting in terms of the **persitence probability of a correlated Gaussian process** (that of the joint output pre-activations). Rewarded episodes result from the continual agreement between teacher and student, i.e. from trials where the joint output Gaussian process remains within the
 agreement orthants ((+,+) or (-,-)). 
 
