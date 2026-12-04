@@ -44,6 +44,11 @@ import connTrans from "./assets/fig1bc_transparent.png"
 import tilesMma from "./assets/mma_A_tiles_black_transparent.png" 
 import evolutionMma from "./assets/mma_C_signtest_black_transparent.png" 
 
+import modelPair from "./assets/14_Q02_Model.c1.png"   
+
+import responseVectors from "./assets/15_Q02_Model.c2.png"   
+
+
 
 <Header
   title="A dynamical systems theory of reward-modulated learning in linear recurrent networks"
@@ -151,8 +156,10 @@ $$\frac{d\theta}{d\varsigma}=F(\theta), \qquad \varsigma=\mu\eta,$$
 
 Here, we want to understand how this field depends on the recurrent network connectivity, the temporal structure of the task, and on the requirement that the entire episode should be successful for the student to receive a reward.
 
-%---- add the figure of the student  teacher from video ---
 
+<Figure>
+  <Picture slot="figure" src={modelPair} alt="Teacher-stundent network setting and learning updates" />
+</Figure>
 
 ## A functional description of network recurrence through response vectors
 
@@ -163,7 +170,11 @@ $$\sum_{k=0}^{t-1}\boldsymbol \varphi_k \mathbf x_{t-k},\qquad\boldsymbol \varph
 
 The vectors  $\boldsymbol \varphi_k$ describe how an input received $k$ time steps earlier contributes to the current output and provide a functional description of recurrence. The recurrent matrix determines how information propagates through the recurrent state, but it is the interaction between the input weights, recurrent dynamics, and readout that determines what ultimately influences a decision.
 
-Thus a we will see bellow, network with different underlying connectivity configurations can implement the same input-output responses and thereby can have the same behavioural statistics on a task.
+Thus as we will see bellow, network with different underlying connectivity configurations can implement the same input-output responses and thereby can have the same behavioural statistics on a task.
+
+<Figure>
+  <Picture slot="figure" src={responseVectors} alt="Response vectors for different lags" />
+</Figure>
 
 ## Temporal trajectory statistics admit a Gaussian description
 
