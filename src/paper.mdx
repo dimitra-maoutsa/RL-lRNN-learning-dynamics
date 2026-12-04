@@ -158,7 +158,7 @@ The teacher follows the same dynamics but with different weight matrices $W_x^*,
 
 Both networks receive independent Gaussian observations $\mathbf x_t\sim\mathcal  N(0,I_{N_x})$. The student does not have access the teacher's individual actions, but rather it receives feedback pertaining the correctness of their actions in the form of reward only at the end of the episode.
 
-## How does the sudent learn?
+## How does the student learn?
 
 After receiving a reward the student updates its weights according to a variant of the REINFORCE update rule.
 The hard-sign output with which the student determines its actions is deterministic and nondifferentiable. We therefore study the linearised REINFORCE rule, which replaces differentiation of the sign function by differentiation of the output pre-activation
