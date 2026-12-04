@@ -269,6 +269,27 @@ Over learning the mean marginal agreement of teacher-students outputs over time 
 </Figure>
 
 
+
+## The persistence eigenvalue of the killed operator
+
+Under stable recurrent dynamics and suitable spectral and mixing conditions for the killed process, an isolated dominant eigenvalue $\mu$ determines the asymptotic decay of survival probability in the long time limit
+$$P_T=C\mu^{T-1}[1+o(1)], \qquad T\rightarrow\infty.$$
+
+
+This eigenvalue has a direct probabilistic interpretation,
+$$\lim_{T\to\infty}\frac{P_{T+1}}{P_T}.$$
+It gives the long-horizon probability of maintaining agreement for one additional step, conditioned on survival through the preceding steps.
+
+For finite episodes, $P_{T+1}/P_T$ is a conditional continuation probability and does not always has value equal to  $\mu$ but converges to it in the long time limit. In the considered examples in the manuscript it converges after a couple of time steps very close to that value.
+
+**The killed transfer operator therefore connects recurrent connectivity to the exponential rate at which rewards become scarce as the required sequence length increases.**
+
+%-----fig survival and killing in the agreement region, followed by continuation probability (P_{T+1}/P_T) approaching (\mu), and the corresponding decay of (P_T).]
+
+
+
+
+
 ## Learning updates concentrate in few collective directions
 
 The presence of the single readout enforces a shared subspace structure to the learning fileds of the input weights $W_x$ and recurrent weights $W_h$.
