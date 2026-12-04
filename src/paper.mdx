@@ -153,7 +153,7 @@ $$\frac{\text{d}\theta}{\text{d}\varsigma}=F(\theta).$$
 
 Here, we want to understand how this field depends on the recurrent network connectivity, the temporal structure of the task, and on the requirement that the entire episode should be successful for the student to receive a reward.
 
----- add the figure of the student  teacher from video ---
+%---- add the figure of the student  teacher from video ---
 
 
 ## A functional description of network recurrence through response vectors
@@ -165,7 +165,7 @@ $$\sum_{k=0}^{t-1}\boldsymbol varphi_k \mathbf x_{t-k},
 \qquad
 \boldsymbol \varphi_k=\mathbfc^\top W_h^kW_x.$$
 
-
+The vectors  $\boldsymbol \varphi_k$ describe how an input received $k$ time steps earlier contributes to the current output.
 
 We view the in recurrent neural networks in a teacher-student setting in terms of the **persitence probability of a correlated Gaussian process** (that of the joint output pre-activations). Rewarded episodes result from the continual agreement between teacher and student, i.e. from trials where the joint output Gaussian process remains within the
 agreement orthants ((+,+) or (-,-)). 
