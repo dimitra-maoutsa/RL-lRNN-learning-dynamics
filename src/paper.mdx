@@ -106,9 +106,9 @@ Silent video currently without my explanation (coming soon with voice).
 
 **How does recurrent connectivity shape learning from rewards when a task requires an entire sequence of correct actions for success?**
 
-We study this question in linear recurrent networks trained with a **linearised REINFORCE rule** in a **teacher–student setting**. 
+We study this question in linear recurrent networks trained with a **linearised REINFORCE rule** in a **teacher–student setting** on tasks in which the network has to make a sequence of decisions.
 The student receives a reward only when its decisions agree with the teacher's decisions at every time step within an episode. 
-The very presence of recurrent connections introduces temporal dependences between decisions, thereby changing the probability of success of a learning episode.
+The very presence of recurrent connections introduces temporal dependences between decisions, thereby changing the probability of success of a learning episode. Thus, even if the probability of making a signle correct decision remains unchanged, correlations between sequential decisions can alter the probability of obtaining a reward at the end of the episode.
 
 
 
