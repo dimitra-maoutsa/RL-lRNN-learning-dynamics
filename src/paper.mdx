@@ -146,9 +146,9 @@ We consider a teacher–student setting in which two recurrent networks receive 
 
 
 The student follows linear state evolution equations 
-$$\mathbf h_{t+1}=W_h \mathbf h_t+W_x \mathbf x_t,\qquad \mathbf h_1=0,$$
+$$\mathbf h_{t+1}=W_h \mathbf h_t+W_x \mathbf x_t,$$ with $$\mathbf h_1=0,$$
 and generates a binary decision
-$$y_t=\text{sgn}(\lambda_t), \qquad \lambda_t=\mathbf c^\top \mathbf h_{t+1}.$$
+$$y_t=\text{sgn}(\lambda_t),$$ where $\lambda_t$ is the **output pre-activation** \lambda_t=\mathbf c^\top \mathbf h_{t+1}.$$
 
 The teacher follows the same dynamics but with different weight matrices $W_x^*,W_h^*,c^*$, and generates decisions $y_t^*=\text{sgn}(\nu_t)$.
 
@@ -350,7 +350,7 @@ $$\mathcal J=p, \quad \delta p+\mathcal J_{\mathrm{temp}}.$$
 The first accounts for changes in agreement probability at an individual time step, while the second accounts for temporal dependence between agreement events.
 Their combined effect can be either positive or negative.
 
-## The structure of the correction
+### The structure of the correction
 
 We can express the correction using the zero-lag and lag-one response vectors and the covariance of inputs weighted by whether they produce immediate agreement.
 
