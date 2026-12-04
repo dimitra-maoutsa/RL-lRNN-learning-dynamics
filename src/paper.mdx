@@ -150,9 +150,7 @@ The student follows linear state evolution equations
 $\mathbf h_{t+1}=W_h \mathbf h_t+W_x \mathbf x_t,$ with $\mathbf h_1=0,$
 and generates a binary decision
 
-$$y_t=\text{sgn}(\lambda_t),$$ 
-
-where $\lambda_t$ is the **output pre-activation** $\lambda_t=\mathbf c^\top \mathbf h_{t+1}.$
+$$y_t=\text{sgn}(\lambda_t),$$ where $\lambda_t$ is the **output pre-activation** $\lambda_t=\mathbf c^\top \mathbf h_{t+1}.$
 
 The teacher follows the same dynamics but with different weight matrices $W_x^*,W_h^*,c^*$, and generates decisions $y_t^*=\text{sgn}(\nu_t)$.
 
