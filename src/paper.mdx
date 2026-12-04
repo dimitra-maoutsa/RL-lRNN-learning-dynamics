@@ -170,6 +170,8 @@ Thus a we will see bellow, network with different underlying connectivity config
 Since the inputs are gaussian and the dynamics of both teacher and student are linear, their output pre-activations (the values computed before the action of the $\text{sgn}$ operation) for a joint Gaussian vector
 $$Z=(\lambda_1,\ldots,\lambda_T,\nu_1,\ldots,\nu_T)^\top \sim \mathcal N(0,\Sigma).$$
 
+The associated covariance matrix has a block-like structure $$ \Sigma=\begin{pmatrix} \Lambda_{tt'}&M_{tt'}\ M_{tt'}^\top&N_{tt'} \end{pmatrix},$$
+
 We view the in recurrent neural networks in a teacher-student setting in terms of the **persitence probability of a correlated Gaussian process** (that of the joint output pre-activations). Rewarded episodes result from the continual agreement between teacher and student, i.e. from trials where the joint output Gaussian process remains within the
 agreement orthants ((+,+) or (-,-)). 
 
