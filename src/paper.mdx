@@ -244,8 +244,7 @@ A consequence of this is that networks with identical single step accuracy can n
 Since a successful episode requires the joint teacher–student trajectory to remain within the agreement region at every decision time, we can express the success probability using a (discrete-time) **Feynman–Kac-type operator**. Specifically, we introduce a **killed transfer operator** that propagates the joint recurrent-state process while removing trajectories whenever the student and teacher disagree.
 
 For fixed network weights, the joint teacher–student recurrent state forms a Gaussian Markov process. Denoting by $\chi(\boldsymbol{\xi})$ the indicator of student–teacher agreement, the killed operator acts on a function $f$ as
-
-$$(\mathcal T f)(\boldsymbol{\xi})=\chi(\boldsymbol{\xi})\,\Big\langle\left[f(A\boldsymbol{\xi}+\Gamma\boldsymbol{x})\Big \rangle_{\boldsymbol{x}}.$$
+$$(\mathcal T f)(\boldsymbol{\xi})=\chi(\boldsymbol{\xi})\,\Big\langle f(A\boldsymbol{\xi}+\Gamma\boldsymbol{x})\Big \rangle_{\boldsymbol{x}}.$$
 
 Repeated application of this operator gives the probability that agreement persists throughout an episode of length \(T\):
 
@@ -285,6 +284,59 @@ For finite episodes, $P_{T+1}/P_T$ is a conditional continuation probability and
 **The killed transfer operator therefore connects recurrent connectivity to the exponential rate at which rewards become scarce as the required sequence length increases.**
 
 %-----fig survival and killing in the agreement region, followed by continuation probability (P_{T+1}/P_T) approaching (\mu), and the corresponding decay of (P_T).]
+
+## When does recurrence increase or decrease persistence?
+
+This transfer operator describes persistence probability for general recurrent matrices. To identify the mechanism through which recurrent connectivity changes reward availability, we next consider weak recurrent coupling.
+
+We express the teacher and student recurrent matrices in terms of a weak recurrent term
+$$W_h=\epsilon\overline W_h, \qquad W_h^=\epsilon\overline W_h^, \qquad |\epsilon|\ll1,$$
+while keeping the input weights and readouts fixed.
+
+The agreement probability of the corresponding zero-recurrence (feedforward) network is $p=\frac12+\arcsin(\rho_0)/\pi$. We obtain the finite-horizon expansion
+$$p^T+(T-1)p^{T-2}\mathcal J +O_T(\epsilon^4),$$
+
+where $\mathcal J=O(\epsilon^2)$.
+
+The correction contains two contributions,
+
+$\mathcal J=p,\delta p+\mathcal J_{\mathrm{temp}}.$
+
+The first accounts for changes in agreement probability at an individual time step, while the second accounts for temporal dependence between agreement events.
+
+Their combined effect can be either positive or negative.
+
+## The structure of the correction
+
+We can express the correction using the zero-lag and lag-one response vectors and the covariance of inputs weighted by whether they produce immediate agreement.
+
+We define the agreement weighted input covariance
+$$\Omega = \Big \langle \mathbf x \mathbf x^\top, \mathbf 1{(\phi_0x)(\phi_0^*x)>0} \Big \rangle.
+
+Writing $q=|\boldsymbol{\varphi}_0|^2$ and $q^=|\boldsymbol{\varphi}_0^|^2$, the leading correction to persistence is
+
+$$\mathcal J =\frac{1}{\pi\sqrt{1-\rho_0^2}}\left[\frac{\boldsymbol{\varphi}_1\Omega(\boldsymbol{\varphi}_1^*)^\top}{\sqrt{qq^*}}-
+\frac{\rho_0}{2}\left(\frac{\boldsymbol{\varphi}_1\Omega\boldsymbol{\varphi}_1^\top}{q}+\frac{\boldsymbol{\varphi}_1^*\Omega(\boldsymbol{\varphi}_1^*)^\top}{q^*}\right)
+\right].$$
+
+The first term quantifies the agreement-weighted overlap between the student and teacher's lag-one responses. For positive zero-lag alignment $\rho_0$, it must outweigh the contributions from their individual response magnitudes for recurrence to increase persistence. Thus, the sign of the correction depends both on the alignment of the temporal responses and on their relative strengths.
+
+
+
+In the special case of a homogeneous diagonal matrices
+$$W_h=bI,\qquad W_h^*=b^*I, \qquad \rho_0=0,$$
+
+the correction simplifies to
+$$\mathcal J=\frac{bb^*}{\pi^2}.$$
+
+Same-sign recurrent coefficients then increase persistence to leading order, whereas opposite-sign coefficients decrease it.
+
+Under a spectral perturbation expansion, the corresponding long-horizon factor satisfies
+
+
+$$\mu=p+\frac{\mathcal J}{p}+O(\epsilon^4).$$
+
+In general, however, the relevant quantities  that determine the impact of the recurrent connectivity are the temporal response vectors and their alignment with the task.
 
 
 
