@@ -163,7 +163,11 @@ Both networks receive independent Gaussian observations $\mathbf x_t\sim\mathcal
 After receiving a reward the student updates its weights according to a variant of the REINFORCE update rule.
 The hard-sign output with which the student determines its actions is deterministic and nondifferentiable. We therefore study the linearised REINFORCE rule, which replaces differentiation of the sign function by differentiation of the output pre-activation
 
-$$\Delta\theta=\frac{\eta G}{T}\sum_{t=1}^{T}y_t\nabla_\theta\lambda_t.$$
+$$\Delta\theta=\frac{\eta G}{T}\sum_{t=1}^{T}y_t\nabla_\theta\lambda_t,$$
+
+where $G^{(\mu)} = r_1\, \mathcal{I}\big(\Phi(y_{1:T} , y_{1:T}^\ast)\big) - r_2\,\Big(1- \mathcal{I}\big(\Phi(y_{1:T} , y_{1:T}^\ast)\big)\Big) $,
+where $r_1 \ge 0$ stands for the reward obtained for choosing matching decisions over all time steps $[1,T]$, while $r_2 \ge 0$ is the penalty for non-matching ones, 
+and $\mathcal{I}$ denotes the indicator function. 
 
 By averaging this learning update over input episodes at fixed network weights and taking the small-learning-rate limit, we obtain a population learning field,
 $\frac{d\theta}{d\varsigma}=F(\theta),$ with  $\varsigma=\mu\eta,$
