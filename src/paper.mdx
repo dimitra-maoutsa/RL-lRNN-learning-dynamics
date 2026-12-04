@@ -398,46 +398,61 @@ In general, however, the relevant quantities  that determine the impact of the r
 
 ## How successful trajectories shape connectivity changes
 
-The persistence calculation determines how frequently the student receives a reward for a specific learning configuation. Hoever, this is not indicative 
- about how the student weights might change upon the reception of this reward.
-To determine the learning dynamics of the student, we have to additionally account for how the output network trajectory responds to perturbations of each weight parameter.
-Thereforeore, for a scalar parameter $w$, we define the **output pre-activation derivative** and the **covariance between the pre-activation-derivative and joint teacher-student trajectory**
+The persistence calculation determines the probability of receiving a reward for a fixed network configuration. To describe learning, however, we must also determine how the network weights change in response to rewarded episodes.
 
-$$e_{t,w}=\frac{\partial\lambda_t}{\partial w}, \qquad C_{t,w}=\text{Cov}(e_{t,w},Z\mid\theta).$$
+Recall that, for a scalar student parameter $w$, the linearised REINFORCE rule uses the output sensitivity
 
-Because the network is linear in its Gaussian inputs, $e_{t,w}$ and $Z$ are jointly Gaussian for fixed weights. From gaussian conditioning we obtain
+$$
+e_{t,w}=\frac{\partial\lambda_t}{\partial w}.
+$$
 
-$$\langle e_{t,w}\mid Z,\theta \rangle=C_{t,w}\Sigma^\dagger Z$$ 
+Averaging the reward-modulated updates over input episodes gives the population learning field. For pure success reward ($r_2=0$), this becomes
 
-and thereby the learning
-field becomes
+$$
+F_w(\theta) = \frac{r_1}{T} \sum_{t=1}^{T} \Big \langle \mathcal{I}_T y_t e_{t,w}\Big | \theta \Big \rangle.
+$$
 
-$$ F_w=\frac1T\sum_{t=1}^T\left[ (r_1+r_2)C_{t,w}\Sigma^\dagger\mathbf v_t(\Sigma)-r_2\sqrt{\frac2\pi}\frac{(C_{t,w})_t}{\sqrt{\Lambda_{tt}}} \right].$$
+Evaluating this expectation requires more than the probability of a successful episode: we must also account for the relationship between the output trajectory and its derivatives with respect to the network weights.
 
-where $\Sigma^\dagger$ denotes the Moore–Penrose pseudoinverse of the trajectory covariance matrix. 
+At fixed weights, both the joint teacher--student output trajectory $Z$ and the sensitivity $e_{t,w}$ are linear functions of the Gaussian input sequence and are therefore jointly Gaussian.
+
+We introduce their cross-covariance
+
+$$
+C_{t,w}=\text{Cov}(e_{t,w},Z\mid\theta).
+$$
+
+Gaussian conditioning then gives
+
+$$
+\Big \langle e_{t,w}\Big | Z,\theta \Big \rangle = C_{t,w}\Sigma^\dagger Z,
+$$
+
+where $\Sigma^\dagger$ denotes the Moore-Penrose pseudoinverse of the trajectory covariance matrix.
+
+To account for the restriction to successful episodes and the action $y_t=\operatorname{sgn}(\lambda_t)$ appearing in the learning rule, we further define the unnormalised, action-weighted trajectory moment
+
+$$
+\boldsymbol v_t(\Sigma) = \int_{\mathcal A_T} \boldsymbol z\,\operatorname{sgn}(z_t)\, \mathrm d\gamma_\Sigma(\boldsymbol z).
+$$
+
+Here, $\mathcal A_T$ is the region of complete student--teacher agreement, and $\gamma_\Sigma$ is the centred Gaussian measure with covariance $\Sigma$.
+
+Combining Gaussian conditioning with this trajectory moment yields
+
+$$
+\Big \langle \mathcal{I}_T y_t e_{t,w}\Big | \theta \Big \rangle = C_{t,w}\Sigma^\dagger\boldsymbol v_t(\Sigma).
+$$
+
+Consequently, the learning field can be written as
+
+$$
+F_w(\theta)=\frac{r_1}{T}\sum_{t=1}^{T}C_{t,w}\Sigma^\dagger\boldsymbol v_t(\Sigma).
+$$
+
+This expression determines the mean learning updates for the unrestricted input, recurrent, and readout weights. It combines two distinct ingredients: the action-weighted statistics of successful trajectories, captured by $\boldsymbol v_t(\Sigma)$, and the sensitivities of the outputs to individual parameters, captured by $C_{t,w}$.
 
 
-We further introduce the unnormalised, action-weighted first moment over successful trajectories,
-
-$$\boldsymbol{v}_t(\Sigma)= \int_{\mathcal A_T}\boldsymbol{z}\,\operatorname{sgn}(z_t)\,\mathrm{d}\gamma_\Sigma(\boldsymbol{z}),$$
-
-where
-
-$$\mathcal A_T=\left\{\boldsymbol{z}\in\mathbb R^{2T}:z_t z_{T+t}>0,\quad t=1,\ldots,T\right\},$$
-
-is the region of teacher-student agreement, and $\gamma_\Sigma$ denotes the centred Gaussian measure with covariance $\Sigma$. The factor $\text{sgn}(z_t)$ accounts for the student's action in the learning rule.
-
-Using Gaussian conditioning, the expected contribution of a successful episode to the update of parameter $w$ can be expressed as
-
-$$\Big \langle \mathcal I_T y_t e_{t,w}\Big | \theta \Big \rangle = C_{t,w}\Sigma^\dagger\boldsymbol{v}_t(\Sigma).$$
-
-Combining these quantities allows us to evaluate the expected reward-modulated update without explicitly integrating over the weight derivatives. For a pure success reward ($r_2=0$), the population learning field for parameter $w$ becomes then
-
-$$ F_w(\theta) = \frac{r_1}{T} \sum_{t=1}^{T} C_{t,w}\Sigma^\dagger\boldsymbol{v}_t(\Sigma). $$
-
-This expression determines the population learning field for every parameter of the input, recurrent, and readout weights.
-Here we can see two different influences of reward-modulated learning. 
-The moments $v_t(\Sigma)$ describe the action-weighted statistics of successful trajectories, while the cross-covariances $C_{t,w}$ determine how the sensitivity of each parameter relates to these trajectories.
 **Consequently, as already hinted above, and as we will later, two networks that generate the same output trajectories and receive rewards with the same probability can modify their weights differently because their output sensitivities may be different.**
 
 
