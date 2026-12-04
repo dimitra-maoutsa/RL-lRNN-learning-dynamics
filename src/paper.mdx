@@ -48,6 +48,10 @@ import modelPair from "./assets/14_Q02_Model.c1.png"
 
 import responseVectors from "./assets/15_Q02_Model.c2.png"   
 
+import covARS from "./assets/16_Q02_Model.c3.png"   
+import Persistence1 from "./assets/21_Q03_Persistence.e3.png"  
+import Persistence3 from "./assets/22_Q03_Persistence.e4.png"  
+
 
 
 <Header
@@ -208,7 +212,13 @@ Thus although successive inputs are independent, successive outputs depend on ov
 
 This formulation allows us to replace the description of individual recurrent-state trajectories by a Gaussian description of the output sequences that are relevant to the reception of a reward.
 
-%-- add response vector figures from video and covariance matric illustraition ---
+<Figure>
+  <Picture slot="figure" src={covARS} alt="Covariance structure of the teacher-student output pre-activations" />
+</Figure>
+
+  
+import Persistence1 from "./assets/21_Q03_Persistence.e3.png"  
+import Persistence3 from "./assets/22_Q03_Persistence.e4.png"  
 
 ## Reward requires agreement throughout the episode
 
@@ -239,6 +249,13 @@ The agreement region is a union of $2^T$ orthants in the joint output space. At 
 
 Thus we canunderstand $P_T$ as a **Gaussian persistence probability**, the probability that agreement between the teacher and the student survives throughout the episode.
 
+<Figure>
+  <Picture slot="figure" src={Persistence1} alt="Persistence through the learning episode" />
+</Figure>
+
+  
+
+
 In the fully feedforward limit, both networks depend only on the current observation, and thereby agreement events at different time steps are independent, resulting in episode succes probability given by the product of individual single step success probabilities
 $$P_T=p^T.$$
 
@@ -246,8 +263,9 @@ With recurrent connectivity, this factorisation does not hold, since as we menti
 
 A consequence of this is that networks with identical single step accuracy can nevertheless have very different probabilities of receiving a reward, since temporal dependencies can make successful episodes much more or much less frequent.
 
---- add th figure from the video with the 3 version of recurrence matched, feedforward and opposed recurrence at identical marginal agreement, comparing episode survival with an independent-decision reference.
-
+<Figure>
+  <Picture slot="figure" src={Persistence3} alt="Persistence for matched, feedforward and opposed" />
+</Figure>
 
 
 ## A killed transfer operator determines agreement persistence
