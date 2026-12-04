@@ -143,7 +143,15 @@ Both networks receive independent Gaussian observations $\mathbf x_t\sim\mathcal
 
 ## How does the sudent learn?
 
-After receiving a reward the student updates its weights according to a linearised variant of the rEINFORCE update rule.
+After receiving a reward the student updates its weights according to a variant of the REINFORCE update rule.
+The hard-sign output with which the student determines its actions is deterministic and nondifferentiable. We therefore study the linearised REINFORCE rule, which replaces differentiation of the sign function by differentiation of the output pre-activation
+
+$$\frac{\eta G}{T} \sum_{t=1}^{T} y_t\nabla_\theta\lambda_t,
+\qquad
+\theta=(W_x,W_h,\mathbf c).$$
+
+By averaging this learning update over input episodes at fixed network weights and taking the small-learning-rate limit, we obtain a population learning field,
+$$\frac{d\theta}{d\varsigma}=F(\theta).$$
 
 
 
