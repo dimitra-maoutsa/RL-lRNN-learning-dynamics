@@ -52,6 +52,11 @@ import covARS from "./assets/16_Q02_Model.c3.png"
 import Persistence1 from "./assets/21_Q03_Persistence.e3.png"  
 import Persistence3 from "./assets/22_Q03_Persistence.e4.png"  
 
+import PlateauNormal from "./assets/28_Q06_Plateaus.k2.png"   
+import PlateauRescaled from "./assets/29_Q06_Plateaus.k3.png"  
+import LowRank1 from "./assets/30_Q07_LowRank.m1.png" 
+import LowRank2 from "./assets/33_Q07_LowRank.m4.png" 
+
 
 
 <Header
@@ -279,12 +284,12 @@ A consequence of this is that networks with identical single step accuracy can n
 Since a successful episode requires the joint teacher–student trajectory to remain within the agreement region at every decision time, we can express the success probability using a (discrete-time) **Feynman–Kac-type operator**. Specifically, we introduce a **killed transfer operator** that propagates the joint recurrent-state process while removing trajectories whenever the student and teacher disagree.
 
 For fixed network weights, the joint teacher–student recurrent state forms a Gaussian Markov process. Denoting by $\chi(\boldsymbol{\xi})$ the indicator of student–teacher agreement, the killed operator acts on a function $f$ as
-$$(\mathcal{L} f)(\boldsymbol{\xi})=$$
+$$(\mathcal{T} f)(\boldsymbol{\xi})=$$
 $$\chi(\boldsymbol{\xi})\,\Big\langle f(A\boldsymbol{\xi}+\Gamma\boldsymbol{x})\Big \rangle_{\boldsymbol{x}}.$$
 
 Repeated application of this operator gives the probability that agreement persists throughout an episode of length \(T\):
 
-$$P_T=\langle \pi_1,\mathcal{L}^{T-1}\chi\rangle,$$
+$$P_T=\langle \pi_1,\mathcal{T}^{T-1}\chi\rangle,$$
 
 where $\pi_1$ denotes the distribution of the joint recurrent state after the first observation.
 
@@ -449,6 +454,16 @@ This expression shows that plateau duration depends on both the conditional lear
 
 
 
+<Comparison client:idle >
+  <Picture slot="itemOne" src={PlateauNormal} alt="Plateaus for matched opposed configurations at normal learning time" />
+  <Picture slot="itemTwo" src={PlateauRescaled} alt="Plateaus for matched opposed configurations in rescaled time time" />
+  <Fragment slot="caption">Plateaus for initially matched (_green_) and opposed (_orange_) weight configurations on a normal learning time (_left_) and on a reward-dependent rescaled time axis (_right_).</Fragment>
+</Comparison>
+
+
+ 
+
+
 ## Learning updates concentrate in few collective directions
 
 The presence of the single readout enforces a shared subspace structure to the learning fileds of the input weights $W_x$ and recurrent weights $W_h$.
@@ -458,8 +473,19 @@ spanning the iterative application of the recurrent connectivity matrix to the r
 $\text{col}[F_x\, F_h] \subseteq \mathcal{K}_T(W_h,\mathbf{c})$, whose dimensionality is limited by the duration of the episode and size of recurrent network,
 $$\dim\mathcal{K}_T\leq\min(T,N_h)$$.
 
+<Figure>
+  <Picture slot="figure" src={LowRank1} alt="Shared left vectors for the two llearning fields" />
+</Figure>
+
 This motivates a reduced representation of the learning dynamics in what we call the **projected shared-subspace model** which is inspired by the diagonal structure of spectrally
 aligned networks learning with gradient minimising objectives introduced mainly by Saxe et al. and the low-rank networks describing collective interactions within the network introduced by Mastrogiuseppe et al. Here, the development of network connectivity deviates from both low-dimensional descriptions, but the **instantaneous learning updates**, at least for the settings we consider and given the aforementioned readout constraint, are **rank deficient**.
+
+<Figure>
+  <Picture slot="figure" src={LowRank2} alt="Projected shared subspace model equations" />
+</Figure>
+
+
+
  
 ## The same behavioural output at initialisation can lead to different learning trajectories 
 
@@ -480,19 +506,9 @@ trajectores that for the experiment we considered depend on the magnitude of inp
 
 
 
-<Figure>
-  <Picture slot="figure" src={summaryPng} alt="Photo of two running dogs, lossily compressed using the DiffC algorithm" />
-  <Fragment slot="caption">Summary of contributions of the  [RL-lRNN paper](https://jeremyiv.github.io/diffc-project-page/).</Fragment>
-</Figure>
-
-### Comparison 
 
 
 
-<Comparison client:idle >
-  <Picture slot="itemOne" src={summaryPng} alt="Photo of two running dogs, lossily compressed using the DiffC algorithm" />
-  <Picture slot="itemTwo" src={summaryPng} alt="True photo of two dogs running side-by-side in shallow water" />
-</Comparison>
 
 ### Summary
 
