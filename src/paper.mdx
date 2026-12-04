@@ -157,6 +157,18 @@ Here, we want to understand how this field depends on the recurrent network conn
 
 ---- add the figure of the student  teacher from video ---
 
+
+## A functional description of network recurrence through response vectors
+
+The output of the recurrent network depends both on the current input, but also  on how previously received inputs propagated through its recurrent dynamics
+By unrolling the state equation we have 
+
+$$\sum_{k=0}^{t-1}\boldsymbol varphi_k \mathbf x_{t-k},
+\qquad
+\boldsymbol \varphi_k=\mathbfc^\top W_h^kW_x.$$
+
+
+
 We view the in recurrent neural networks in a teacher-student setting in terms of the **persitence probability of a correlated Gaussian process** (that of the joint output pre-activations). Rewarded episodes result from the continual agreement between teacher and student, i.e. from trials where the joint output Gaussian process remains within the
 agreement orthants ((+,+) or (-,-)). 
 
