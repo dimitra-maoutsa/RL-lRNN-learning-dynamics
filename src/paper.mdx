@@ -57,7 +57,7 @@ import PlateauRescaled from "./assets/29_Q06_Plateaus.k3.png"
 import LowRank1 from "./assets/30_Q07_LowRank.m1.png" 
 import LowRank2 from "./assets/33_Q07_LowRank.m4.png" 
 
-
+import dataCollapse from ".assets/rlrnn_reward_persistence_collapse_dark.png"
 
 <Header
   title="A dynamical systems theory of reward-modulated learning in linear recurrent networks"
@@ -313,16 +313,18 @@ The eigenspectrum of the killed operator characterises the long-horizon behaviou
 
 $$P_T=C\mu^{T-1}[1+o(1)], \qquad T\rightarrow\infty.$$
 
-The persistence factor $\mu$ can be interpreted as the asymptotic probability of maintaining agreement for one additional decision, conditional on agreement throughout the preceding episode. It therefore quantifies how recurrent connectivity controls the rate at which rewards become scarce as episode length increases.
-
 
 
 <Figure>
-  <Picture slot="figure" src={evolutionMma} alt="Mean marginal agreement" />
-  <Fragment slot="caption">At every time step $t$ of an episode, the student and teacher output pre-activations
-$(\lambda_t,\nu_t)$ are jointly Gaussian with correlation $\rho_t$. Here each point is a single decision within an episode (green indicates agreement)
-Over learning the mean marginal agreement of teacher-students outputs over time steps improves and the student escapes the learning plateau.</Fragment>
+  <Picture slot="figure" src={dataCollapse} alt="Episode success probability scaling and data collapese of correction" />
+  <Fragment slot="caption"> </Fragment>
 </Figure>
+
+The persistence eigenvalue $\mu$ can be interpreted as the asymptotic probability of maintaining agreement for one additional decision, conditional on agreement throughout the preceding episode. It therefore quantifies how recurrent connectivity controls the rate at which rewards become scarce as episode length increases.
+
+
+
+
 
 
 
@@ -370,6 +372,13 @@ $$\mathcal J=p, \quad \delta p+\mathcal J_{\mathrm{temp}}.$$
 
 The first accounts for changes in agreement probability at an individual time step, while the second accounts for temporal dependence between agreement events.
 Their combined effect can be either positive or negative.
+
+<Figure>
+  <Picture slot="figure" src={evolutionMma} alt="Mean marginal agreement" />
+  <Fragment slot="caption">At every time step $t$ of an episode, the student and teacher output pre-activations
+$(\lambda_t,\nu_t)$ are jointly Gaussian with correlation $\rho_t$. Here each point is a single decision within an episode (green indicates agreement)
+Over learning the mean marginal agreement of teacher-students outputs over time steps improves and the student escapes the learning plateau.</Fragment>
+</Figure>
 
 ### The structure of the correction
 
