@@ -57,6 +57,8 @@ import PlateauRescaled from "./assets/29_Q06_Plateaus.k3.png"
 import LowRank1 from "./assets/30_Q07_LowRank.m1.png" 
 import LowRank2 from "./assets/33_Q07_LowRank.m4.png" 
 
+import nextStep from "./assets/figure.png" 
+
 import dataCollapse from "./assets/rlrnn_reward_persistence_collapse_dark.png"
 
 <Header
@@ -345,7 +347,10 @@ For finite episodes, $P_{T+1}/P_T$ is a conditional continuation probability and
 
 **The killed transfer operator therefore connects recurrent connectivity to the exponential rate at which rewards become scarce as the required sequence length increases.**
 
------fig survival and killing in the agreement region, followed by continuation probability $(P_{T+1}/P_T)$ approaching $\mu)$, and the corresponding decay of $P_T$.
+<Figure>
+  <Picture slot="figure" src={nextStep} alt="Next step probabilites" />
+  <Fragment slot="caption">Next step probabilities for matched and opposed configurations (_upper_) and probability of continued agreement in the next step (_lower_) which in the long time limit converges to the dominant eigenvalue of the killed transfer operator..</Fragment>
+</Figure>
 
 ## When does recurrence increase or decrease persistence?
 
