@@ -395,7 +395,10 @@ $$\Omega = \Big \langle \mathbf{x} \mathbf{x}^\top, \mathbf{1}{(\boldsymbol{\var
 
 We shorthandly denote the zero-lag response vector magnitudes by $q=|\boldsymbol{\varphi}_0|^2$ and $q^*=|\boldsymbol{\varphi}_0^*|^2$, and thereby the leading correction to the persistence probability is
 
-$$\mathcal J =\frac{1}{\pi\sqrt{1-\rho_0^2}} \left[ \frac{\boldsymbol{\varphi}_1\Omega(\boldsymbol{\varphi}_1^*)^\top}{\sqrt{qq^*}}- \frac{\rho_0{2}\left(\frac{\boldsymbol{\varphi}_1\Omega\boldsymbol{\varphi}_1^\top}{q}  \right) \right]$$
+$$\mathcal J =\frac{1}{\pi\sqrt{1-\rho_0^2}} \left[ \frac{\boldsymbol{\varphi}_1\Omega(\boldsymbol{\varphi}_1^*)^\top}{\sqrt{qq^*}}- \frac{\rho_0}{2}\left(\frac{\boldsymbol{\varphi}_1\Omega\boldsymbol{\varphi}_1^\top}{q}  \right) \right]$$
+
+
+The first term quantifies **the agreement-weighted overlap between the student and teacher's lag-one responses**. For positive zero-lag alignment, $\rho_0>0$, it must outweigh the contributions from their individual response magnitudes for recurrence to increase persistence. **Thus, the sign of the correction depends both on the alignment of the temporal responses and on their relative strengths.**
 
 
 In the special case of a homogeneous diagonal matrices
