@@ -306,7 +306,7 @@ For fixed network weights, the joint teacher–student recurrent state forms a G
 $$(\mathcal{T} \mathbf{f})(\boldsymbol{\xi})=$$
 $$\chi(\boldsymbol{\xi})\,\Big\langle \mathbf{f}(A\boldsymbol{\xi}+\Gamma\mathbf{x})\Big \rangle_{\mathbf{x}}.$$
 
-Repeated application of this operator gives the probability that agreement persists throughout an episode of length \(T\):
+Repeated application of this operator gives the probability that agreement persists throughout an episode of length $T$
 
 $$P_T=\langle \pi_1,\mathcal{T}^{T-1}\chi\rangle,$$
 
@@ -323,7 +323,7 @@ $$P_T=C\mu^{T-1}[1+o(1)], \qquad T\rightarrow\infty.$$
   <Fragment slot="caption"> </Fragment>
 </Wide>
 
-The persistence eigenvalue $\mu$ can be interpreted as the asymptotic probability of maintaining agreement for one additional decision, conditional on agreement throughout the preceding episode. It therefore quantifies how recurrent connectivity controls the rate at which rewards become scarce as episode length increases.
+The persistence eigenvalue $\mu$ can be interpreted as the asymptotic probability of maintaining agreement for one additional decision, conditional on agreement throughout the preceding episode. **It therefore quantifies how recurrent connectivity controls the rate at which rewards become scarce as episode length increases.**
 
 
 
