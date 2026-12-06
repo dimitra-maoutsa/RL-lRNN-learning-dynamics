@@ -144,24 +144,27 @@ decrease reward availability.
 
 ## Teacher-student reward-driven learning
 
-We consider a teacher–student setting in which two recurrent networks receive the same sequence of inputs. The teacher specifies the desired input–output transformation, while the student must learn it using only an episode-level reward.
+We consider a teacher–student setting in which two recurrent networks receive the same sequence of inputs. The teacher network determines the desired input–output transformation, while the student has to learn it using only an episode-level reward or punishment that is received at the end of each episode.
 
 
-The student follows linear state evolution equations 
+The student follows linear state evolution equations as shown in the image below
 
-$\mathbf h_{t+1}=W_h \mathbf h_t+W_x \mathbf x_t,$ with $\mathbf h_1=0,$
-and generates a binary decision
+<Figure>
+  <Picture slot="figure" src={modelPair} alt="Teacher-stundent network setting and learning updates" />
+</Figure>
 
-$$y_t=\text{sgn}(\lambda_t),$$ where $\lambda_t$ is the **output pre-activation** $\lambda_t=\mathbf c^\top \mathbf h_{t+1}.$
+At every time step $t$ it generates a binary decision 
+
+$$y_t=\text{sgn}(\lambda_t),$$ where $\lambda_t$ denotes the **output pre-activation** $\lambda_t=\mathbf c^\top \mathbf h_{t+1}.$
 
 The teacher follows the same dynamics but with different weight matrices $W_x^*,W_h^*,c^*$, and generates decisions $y_t^*=\text{sgn}(\nu_t)$.
 
-Both networks receive the same independent across time Gaussian observations $\mathbf x_t\sim\mathcal  N(0,I_{N_x})$. The student does not have access the teacher's individual actions, but rather it receives feedback pertaining the correctness of its own actions in the form of reward only at the end of the episode.
+Both networks receive the same independent-across-time Gaussian observations $\mathbf x_t\sim\mathcal  N(0,I_{N_x})$. The student does not have access the teacher's individual actions, but rather it receives feedback pertaining the correctness of its own actions in the form of reward only at the end of the episode.
 
 ## How does the student learn?
 
 After receiving a reward the student updates its weights according to a linearised variant of the REINFORCE update rule.
-The hard-sign output with which the student determines its actions is deterministic and nondifferentiable. We therefore study the linearised REINFORCE rule, which replaces differentiation of the sign function by differentiation of the output pre-activation
+The hard-sign output with which the student determines its actions is deterministic and non-differentiable. We therefore study the linearised REINFORCE rule, which replaces differentiation of the sign function by differentiation of the output pre-activation
 
 $$\Delta\theta=\frac{\eta G}{T}\sum_{t=1}^{T}y_t\nabla_\theta\lambda_t,$$
 
@@ -175,9 +178,7 @@ $\frac{d\theta}{d\varsigma}=F(\theta),$ with  $\varsigma=\mu\eta.$
 Here, we want to understand how this field depends on the recurrent network connectivity, the temporal structure of the task, and on the requirement that the entire episode should be successful for the student to receive a reward.
 
 
-<Figure>
-  <Picture slot="figure" src={modelPair} alt="Teacher-stundent network setting and learning updates" />
-</Figure>
+
 
 ## A functional description of network recurrence through response vectors
 
