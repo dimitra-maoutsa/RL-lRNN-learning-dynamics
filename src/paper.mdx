@@ -159,7 +159,7 @@ $$y_t=\text{sgn}(\lambda_t),$$ where $\lambda_t$ denotes the **output pre-activa
 
 The teacher follows the same dynamics but with different weight matrices $W_x^*,W_h^*,c^*$, and generates decisions $y_t^*=\text{sgn}(\nu_t)$.
 
-Both networks receive the same independent-across-time Gaussian observations $\mathbf x_t\sim\mathcal  N(0,I_{N_x})$. The student does not have access the teacher's individual actions, but rather it receives feedback pertaining the correctness of its own actions in the form of reward only at the end of the episode.
+Both networks receive the same independent-across-time Gaussian observations ${\mathbf x_t\sim\mathcal  N(0,I_{N_x})}$. The student does not have access the teacher's individual actions, but rather it receives feedback pertaining the correctness of its own actions in the form of reward only at the end of the episode.
 
 ## How does the student learn?
 
@@ -182,7 +182,7 @@ $\frac{d\theta}{d\varsigma}=F(\theta),$ with  $\varsigma=\mu\eta.$
 
 ## A functional description of network recurrence through response vectors
 
-The output of the recurrent network depends both on the current input, but also on how previously received inputs propagated through its recurrent dynamics
+The output of the recurrent network depends both on the current input, but also on how previously received inputs propagated through its recurrent dynamics.
 By unrolling the state equation we have 
 
 $$\lambda_t = \sum_{k=0}^{t-1}\boldsymbol \varphi_k \mathbf x_{t-k},\qquad\boldsymbol \varphi_k=\mathbf c^\top W_h^kW_x.$$
@@ -197,7 +197,7 @@ Thus as we will see bellow, network with different underlying connectivity confi
 
 ## Temporal trajectory statistics admit a Gaussian description
 
-Since the inputs are gaussian and the dynamics of both teacher and student are linear, their output pre-activations (the values computed before the action of the $\text{sgn}$ operation) for a joint Gaussian vector
+Since the inputs are Gaussian and the dynamics of both teacher and student are linear, their **output pre-activations** (the values computed before the action of the $\text{sgn}$ operation) **form a joint Gaussian vector**
 
 $$Z=(\lambda_1,\ldots,\lambda_T,\nu_1,\ldots,\nu_T)^\top \sim \mathcal N(0,\Sigma).$$
 
@@ -224,7 +224,7 @@ $$
 M_{tt'} = \sum_{s=1}^{\min(t,t')} \boldsymbol{\varphi}_{t-s} \left(\boldsymbol{\varphi}_{t'-s}^{*}\right)^{\top}
 $$
 
-The covariance $\Sigma$ determines thus both the **probability of agreement at individual decision times** and the **probability that agreement persists throughout an entire episode**.
+The covariance $\Sigma$ determines both the **probability of agreement at individual decision times** and the **probability that agreement persists throughout an entire episode**.
 Thus although successive inputs are independent, successive outputs depend on overlapping input histories filtered through the recurrent network dynamics.
 
 This formulation allows us to replace the description of individual recurrent-state trajectories by a Gaussian description of the output sequences that are relevant to the reception of a reward.
@@ -238,8 +238,8 @@ This formulation allows us to replace the description of individual recurrent-st
 
 ## Reward requires agreement throughout the episode
 
-Both teacher and student see the same inputs at every time step, but process them throgh different connectivity to generate decisions. Instead of considering the
-hard-sign binary decisions of each network, we focus at the output pre-activations, $\lambda_t$ and $\nu_t$, i.e. the values before the sign operation of the network readout.
+Both teacher and student see the same inputs at every time step, but process them through different dynamics (due to different connectivity matrices) to generate decisions. Instead of considering the
+hard-sign binary decisions of each network, we focus at the output pre-activations, $\lambda_t$ and $\nu_t$.
 For the two networks to agree, the pre-activations are sufficient to have the same sign, i.e. to fall within the first or third quadrant in the $\lambda_t - \nu_t$ space.
 Thus to secure a successful episode the joint output trajectory of the teacher-student pair has to remain within this agreement region, and change decision signs in tandem.
 
