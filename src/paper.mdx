@@ -498,12 +498,6 @@ A learning plateau may therefore arise because rewards are rare, because success
 
 
 
-The population learning dynamics then can be expressed as a product of the **success probability** $P_T$ and the **conditional learning updates** $V_T$
-
-$$ \frac{\text{d}\theta}{\text{d}\varsigma} = r_1P_T(\theta)V_T(\theta). $$
-
-The success probability $P_T$ determines how frequently rewarded updates occur, while the conditional expected updates $V_T$ determine the average direction and magnitude of the updates when they occur.
-
 To understand how these contributions interact during learning, we consider a differentiable performance observable $O(\theta)$ on the original learning titme axis,
 such as the mean decision accuracy $\bar p$. Its evolution is dictated by the equation
 
