@@ -303,8 +303,8 @@ A consequence of this is that networks with identical single step accuracy can n
 Since a successful episode requires the joint teacher–student trajectory to remain within the agreement region at every decision time, we can express the success probability using a (discrete-time) **Feynman–Kac-type operator**. Specifically, we introduce a **killed transfer operator** that propagates the joint recurrent-state process while removing trajectories whenever the student and teacher disagree.
 
 For fixed network weights, the joint teacher–student recurrent state forms a Gaussian Markov process. Denoting by $\chi(\boldsymbol{\xi})$ the indicator of student–teacher agreement, the killed operator acts on a function $f$ as
-$$(\mathcal{T} f)(\boldsymbol{\xi})=$$
-$$\chi(\boldsymbol{\xi})\,\Big\langle f(A\boldsymbol{\xi}+\Gamma\mathbf{x})\Big \rangle_{\mathbf{x}}.$$
+$$(\mathcal{T} \mathbf{f})(\boldsymbol{\xi})=$$
+$$\chi(\boldsymbol{\xi})\,\Big\langle \mathbf{f}(A\boldsymbol{\xi}+\Gamma\mathbf{x})\Big \rangle_{\mathbf{x}}.$$
 
 Repeated application of this operator gives the probability that agreement persists throughout an episode of length \(T\):
 
@@ -431,7 +431,7 @@ $$
 
 Evaluating this expectation requires more than the probability of a successful episode: we must also account for the relationship between the output trajectory and its derivatives with respect to the network weights.
 
-At fixed weights, both the joint teacher--student output trajectory $Z$ and the sensitivity $e_{t,w}$ are linear functions of the Gaussian input sequence and are therefore jointly Gaussian.
+At fixed weights, both the joint teacher-student output trajectory $Z$ and the sensitivity $e_{t,w}$ are linear functions of the Gaussian input sequence and are therefore jointly Gaussian.
 
 We introduce their cross-covariance
 
