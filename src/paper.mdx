@@ -304,7 +304,7 @@ Since a successful episode requires the joint teacher–student trajectory to re
 
 For fixed network weights, the joint teacher–student recurrent state forms a Gaussian Markov process. Denoting by $\chi(\boldsymbol{\xi})$ the indicator of student–teacher agreement, the killed operator acts on a function $f$ as
 $$(\mathcal{T} f)(\boldsymbol{\xi})=$$
-$$\chi(\boldsymbol{\xi})\,\Big\langle f(A\boldsymbol{\xi}+\Gamma\boldsymbol{x})\Big \rangle_{\boldsymbol{x}}.$$
+$$\chi(\boldsymbol{\xi})\,\Big\langle f(A\boldsymbol{\xi}+\Gamma\mathbf{x})\Big \rangle_{\mathbf{x}}.$$
 
 Repeated application of this operator gives the probability that agreement persists throughout an episode of length \(T\):
 
